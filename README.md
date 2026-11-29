@@ -2,6 +2,7 @@
 
 
 ### Project Structure
+```
 src/
 ├── main.rs              // entry point: starts GUI or test environment
 ├── algos/               // GENERIC, knows nothing about rectangles
@@ -24,3 +25,4 @@ src/
 │   └── overlap.rs       // geometric with allowed overlap
 ├── testenv.rs           // test environment: runs everything, logs value + CPU time
 └── gui.rs               // egui window and visualization
+```

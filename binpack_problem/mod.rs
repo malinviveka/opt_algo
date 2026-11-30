@@ -1,1 +1,2 @@
-// rectangle problem, neighborhoods, strategies, generator
+pub mod model;
+pub mod validate;

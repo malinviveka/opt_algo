@@ -3,13 +3,13 @@
 
 ### Project Structure
 ```
-src/
+opt_alg_programming_project/
 ├── main.rs              // entry point: starts GUI or test environment
 ├── algos/               // GENERIC, knows nothing about rectangles
 │   ├── mod.rs
 │   ├── local_search.rs  // local_search<S, N: Neighborhood<S>>(...)
 │   └── greedy.rs        // greedy<...>(...) using traits only
-├── problem/             // the concrete problem: rectangle packing
+├── binpack_problem/             // the concrete problem: rectangle packing
 │   ├── mod.rs
 │   ├── model.rs         // Rect, Instance, Solution, Placement
 │   └── validate.rs      // validity check, objective, lower bound

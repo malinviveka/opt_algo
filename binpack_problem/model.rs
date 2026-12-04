@@ -13,7 +13,7 @@ pub struct Rect {
 ///
 /// Does not implement `Copy` because `rects` holds a heap-allocated `Vec` that can be
 /// expensive to duplicate; call `.clone()` explicitly when an owned copy is needed.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Instance {
     /// Rectangles to be packed into boxes.
     pub rects: Vec<Rect>,

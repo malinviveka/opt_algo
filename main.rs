@@ -1,3 +1,4 @@
+mod algos;
 mod binpack_problem;
 mod generator;
 

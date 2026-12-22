@@ -44,6 +44,7 @@ impl Placement {
     ///
     /// Swaps the referenced [`Rect`]'s `w` and `h` when `self.rotated` is `true`.
     pub fn size(&self, inst: &Instance) -> (u32, u32) {
+        //TODO rename
         let rect = inst.rects[self.rect_id];
         if self.rotated {
             (rect.h, rect.w)

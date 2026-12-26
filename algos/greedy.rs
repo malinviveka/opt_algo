@@ -2,7 +2,7 @@
 ///
 /// Defines how to create an empty sol. and how to add a single item to a partial
 /// solution. It is the same for all selection strategies.
-pub trait Placement<Item, Sol> {
+pub trait Placement<Item, Sol> { // traits = promise w/o behavior: any type that implements this, can do these things
     /// Creates an empty (partial) solution.
     fn empty_sol(&self) -> Sol;
     /// Adds item to the partial solution, modifying in-place

@@ -30,7 +30,7 @@ pub fn lower_bound(inst: &Instance) -> usize {
 /// Rectangles that only touch along an edge or corner—or are completely
 /// separated along either the x- or y-axis—do not overlap in their interiors
 /// and return `false`.
-fn overlap(a: &Placement, b: &Placement, inst: &Instance) -> bool {
+pub fn overlap(a: &Placement, b: &Placement, inst: &Instance) -> bool {
     let (aw, ah) = a.size(inst);
     let (bw, bh) = b.size(inst);
 

@@ -56,3 +56,40 @@ impl<'a> Selection<usize> for ByLongestSide<'a> {
         return ids;
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::binpack_problem::model::Rect;
+
+    fn instance(rects: &[(u32, u32)]) -> Instance {
+        Instance {
+            rects: rects.iter().map(|&(w, h)| Rect { w, h }).collect(),
+            box_len: 100,
+        }
+    }
+
+    #[test]
+    fn orderings_disagree_on_thin_strip() {
+        // id 0: 1x90 (area 90, longest side 90), id 1: 30x30 (area 900, longest side 30)
+        let inst = instance(&[(1, 90), (30, 30)]);
+        assert_eq!(ByArea { inst: &inst }.order_items(), vec![1, 0]);
+        assert_eq!(ByLongestSide { inst: &inst }.order_items(), vec![0, 1]);
+    }
+
+    #[test]
+    fn ties_are_broken_by_lower_id() {
+        // identical rectangles: both keys are equal for every strategy
+        let inst = instance(&[(5, 5), (5, 5), (5, 5)]);
+        assert_eq!(ByArea { inst: &inst }.order_items(), vec![0, 1, 2]);
+        assert_eq!(ByLongestSide { inst: &inst }.order_items(), vec![0, 1, 2]);
+    }
+
+    #[test]
+    fn rotation_does_not_change_longest_side_key() {
+        // 10x40 and 40x10 have the same longest side and the same area -> id decides
+        let inst = instance(&[(40, 10), (10, 40)]);
+        assert_eq!(ByLongestSide { inst: &inst }.order_items(), vec![0, 1]);
+        assert_eq!(ByArea { inst: &inst }.order_items(), vec![0, 1]);
+    }
+}
